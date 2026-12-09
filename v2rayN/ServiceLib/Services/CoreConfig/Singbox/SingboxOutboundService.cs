@@ -650,7 +650,7 @@ public partial class CoreConfigSingboxService
                 nodes.Add(node);
             }
         }
-        // Members demoted by consecutive probe failures are left out of the generated config.
+        // Members whose last probe failed (-1) are left out of the generated config.
         nodes = ProfileExManager.Instance.FilterUnusable(nodes);
         var resultOutbounds = new List<BaseServer4Sbox>();
         for (var i = 0; i < nodes.Count; i++)

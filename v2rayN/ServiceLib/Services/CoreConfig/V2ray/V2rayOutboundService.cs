@@ -754,7 +754,7 @@ public partial class CoreConfigV2rayService
                 nodes.Add(node);
             }
         }
-        // Members demoted by consecutive probe failures are left out of the generated config.
+        // Members whose last probe failed (-1) are left out of the generated config.
         nodes = ProfileExManager.Instance.FilterUnusable(nodes);
         var resultOutbounds = new List<Outbounds4Ray>();
         for (var i = 0; i < nodes.Count; i++)
